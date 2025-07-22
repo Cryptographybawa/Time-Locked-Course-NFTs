@@ -1,0 +1,80 @@
+version: 2.1
+
+orbs:
+  node: circleci/node@5.0.0
+
+jobs:
+  test-contracts:
+    docker:
+      - image: cimg/rust:1.70
+    steps:
+      - checkout
+      - run:
+          name: Install Clarinet
+          command: |
+            curl -L https://github.com/hirosystems/clarinet/releases/latest/download/clarinet-linux-x64.tar.gz | tar xz
+            sudo mv clarinet /usr/local/bin/
+      - run:
+          name: Run Clarity tests
+          command: clarinet test
+
+  test-frontend:
+    docker:
+      - image: cimg/node:18.16
+    steps:
+      - checkout
+      - node/install-packages:
+          pkg-manager: npm
+          app-dir: frontend
+      - run:
+          name: Run frontend tests
+          command: cd frontend && npm run test
+      - run:
+          name: Run linting
+          command: cd frontend && npm run lint
+
+  build-frontend:
+    docker:
+      - image: cimg/node:18.16
+    steps:
+      - checkout
+      - node/install-packages:
+          pkg-manager: npm
+          app-dir: frontend
+      - run:
+          name: Build frontend
+          command: cd frontend && npm run build
+      - persist_to_workspace:
+          root: frontend
+          paths:
+            - dist
+
+  deploy-testnet:
+    docker:
+      - image: cimg/rust:1.70
+    steps:
+      - checkout
+      - run:
+          name: Install Clarinet
+          command: |
+            curl -L https://github.com/hirosystems/clarinet/releases/latest/download/clarinet-linux-x64.tar.gz | tar xz
+            sudo mv clarinet /usr/local/bin/
+      - run:
+          name: Deploy to testnet
+          command: clarinet deploy --testnet
+
+workflows:
+  test-and-deploy:
+    jobs:
+      - test-contracts
+      - test-frontend
+      - build-frontend:
+          requires:
+            - test-frontend
+      - deploy-testnet:
+          requires:
+            - test-contracts
+            - build-frontend
+          filters:
+            branches:
+              only: main

@@ -1,0 +1,48 @@
+{
+  "name": "time-locked-course-nfts",
+  "version": "1.0.0",
+  "description": "Time-locked educational NFTs on Stacks blockchain",
+  "type": "module",
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "preview": "cd frontend && npm run preview",
+    "test": "npm run test:contracts && npm run test:frontend",
+    "test:contracts": "clarinet test",
+    "test:frontend": "cd frontend && npm run test",
+    "test:integration": "npm run test:e2e",
+    "test:e2e": "cd frontend && npm run test:e2e",
+    "lint": "cd frontend && npm run lint",
+    "format": "cd frontend && npm run format",
+    "deploy:testnet": "clarinet deploy --testnet",
+    "deploy:mainnet": "clarinet deploy --mainnet",
+    "ipfs:upload": "node ipfs-tools/upload.js",
+    "setup": "npm install && cd frontend && npm install"
+  },
+  "keywords": [
+    "nft",
+    "stacks",
+    "clarity",
+    "education",
+    "blockchain",
+    "time-lock",
+    "vue"
+  ],
+  "author": "Time-Locked NFTs Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@stacks/cli": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/time-locked-course-nfts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/time-locked-course-nfts/issues"
+  },
+  "homepage": "https://github.com/your-org/time-locked-course-nfts#readme"
+}
