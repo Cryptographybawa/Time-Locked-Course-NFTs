@@ -1,0 +1,131 @@
+# Time-Locked Course NFTs - Comprehensive .gitignore
+# Vue 3 + Vite + Clarity + IPFS + CircleCI Stack
+
+# ===== NODE.JS / NPM =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+
+# ===== VITE / VUE BUILD =====
+dist/
+dist-ssr/
+*.local
+.vite/
+.cache/
+
+# ===== ENVIRONMENT & CONFIG =====
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+config.local.js
+config.local.ts
+
+# ===== CLARITY / STACKS =====
+# Clarinet
+.clarinet/
+clarinet.toml.local
+contracts/deployments/
+contracts/costs/
+contracts/coverage/
+settings/Devnet.toml.local
+settings/Testnet.toml.local
+settings/Mainnet.toml.local
+
+# Stacks CLI
+.stacks-cli/
+stacks-node-data/
+chainstate/
+
+# ===== IPFS =====
+.ipfs/
+ipfs-data/
+*.ipfs
+ipfs-cache/
+
+# ===== IDE / EDITOR =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== LOGS =====
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== TESTING =====
+coverage/
+*.lcov
+.nyc_output/
+test-results/
+playwright-report/
+test-results.xml
+
+# ===== BUILD ARTIFACTS =====
+build/
+out/
+target/
+*.tgz
+*.tar.gz
+
+# ===== TEMPORARY FILES =====
+tmp/
+temp/
+.tmp/
+.temp/
+
+# ===== SECURITY & SECRETS =====
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+private-keys/
+wallet-data/
+
+# ===== AUGMENT AI =====
+augment/
+.augment/
+*.augment.*
+
+# ===== PRD & PLANNING =====
+PRD.md
+planning/
+docs/internal/
+*.prd
+
+# ===== CIRCLECI LOCAL =====
+.circleci/local/
+
+# ===== PACKAGE MANAGERS =====
+.yarn/
+.pnp.*
+yarn.lock
+package-lock.json
+pnpm-lock.yaml
+
+# ===== MISC =====
+*.pid
+*.seed
+*.pid.lock
+.grunt/
+.lock-wscript
+.wafpickle-*
+.node_repl_history
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
